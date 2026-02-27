@@ -48,7 +48,9 @@ Care Ontario.
 #include <vtkTransform.h>
 
 // vtkSequenceIO includes
+#ifdef IGSIO_SEQUENCEIO_ENABLE_MKV
 #include <vtkIGSIOMkvSequenceIO.h>
+#endif
 
 #include <stack>
 

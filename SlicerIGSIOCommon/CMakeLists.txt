@@ -56,6 +56,7 @@ set(SlicerIGSIOCommon_LIBS ${SlicerIGSIOCommon_LIBS}
   vtkSlicerVolumesModuleLogic
   )
 
+link_directories(${Slicer_Base_LIBRARY_DIRS} ${Slicer_Libs_LIBRARY_DIRS})
 if(DEFINED EXTRA_MODULE_LIB_DIRS)
   link_directories(${EXTRA_MODULE_LIB_DIRS})
 endif()
