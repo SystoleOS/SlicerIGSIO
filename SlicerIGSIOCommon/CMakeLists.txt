@@ -1,4 +1,20 @@
+cmake_minimum_required(VERSION 3.16.3...3.19.7 FATAL_ERROR)
+
 project(vtkSlicerIGSIOCommon)
+
+set(CMAKE_CXX_STANDARD "17")
+
+find_package(Slicer REQUIRED)
+include(${Slicer_USE_FILE})
+
+if(NOT Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR)
+  set(Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR
+    "lib/Slicer-${Slicer_VERSION}/qt-loadable-modules")
+endif()
+if(NOT Slicer_INSTALL_QTLOADABLEMODULES_SHARE_DIR)
+  set(Slicer_INSTALL_QTLOADABLEMODULES_SHARE_DIR
+    "share/Slicer-${Slicer_VERSION}/qt-loadable-modules")
+endif()
 
 # --------------------------------------------------------------------------
 # Sources
@@ -40,6 +56,9 @@ set(SlicerIGSIOCommon_LIBS ${SlicerIGSIOCommon_LIBS}
   vtkSlicerVolumesModuleLogic
   )
 
+if(DEFINED EXTRA_MODULE_LIB_DIRS)
+  link_directories(${EXTRA_MODULE_LIB_DIRS})
+endif()
 include_directories( ${SlicerIGSIOCommon_INCLUDE_DIRS} )
 add_library(${PROJECT_NAME} ${SlicerIGSIOCommon_SRCS})
 target_link_libraries( ${PROJECT_NAME} ${SlicerIGSIOCommon_LIBS} )
@@ -109,3 +128,13 @@ if(VTK_WRAP_PYTHON AND BUILD_SHARED_LIBS)
     set_property(GLOBAL APPEND PROPERTY Slicer_TARGETS ${PROJECT_NAME}PythonD)
   endif()
 endif()
+
+# --------------------------------------------------------------------------
+# Install public headers
+# --------------------------------------------------------------------------
+install(FILES
+  ${CMAKE_CURRENT_SOURCE_DIR}/vtkSlicerIGSIOCommon.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/vtkSlicerIGSIOLogger.h
+  DESTINATION
+    include/Slicer-${Slicer_VERSION}/qt-loadable-modules/vtkSlicerIGSIOCommon
+  COMPONENT Development)
