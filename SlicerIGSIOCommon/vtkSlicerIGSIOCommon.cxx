@@ -47,9 +47,6 @@ Care Ontario.
 #include <vtkMatrix4x4.h>
 #include <vtkTransform.h>
 
-// vtkSequenceIO includes
-#include <vtkIGSIOMkvSequenceIO.h>
-
 #include <stack>
 
 std::string FRAME_STATUS_TRACKNAME = "FrameStatus";
