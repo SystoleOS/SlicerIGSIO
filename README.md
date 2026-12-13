@@ -8,7 +8,7 @@ SystoleOS packages SlicerIGSIO in the [guix-systole](https://github.com/SystoleO
 
 | Branch | On top of (upstream) | guix-systole package | Vendored as |
 |---|---|---|---|
-| [`Systole-patches`](https://github.com/SystoleOS/SlicerIGSIO/tree/Systole-patches) | `1a89776c9f` | `slicer-igsio-common` | `systole/systole/packages/patches/igsio/ (the SlicerIGSIO patches)` |
+| [`Systole-patches`](https://github.com/SystoleOS/SlicerIGSIO/tree/Systole-patches) | `1a89776c9f` | `slicer-igsio` | `systole/systole/packages/patches/slicer-igsio/` |
 
 Branches under `archive/` are superseded patch branches, kept for their history.  Other branches come from upstream.
 
