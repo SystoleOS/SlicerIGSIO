@@ -40,30 +40,12 @@ set(SlicerIGSIOCommon_LIBS ${SlicerIGSIOCommon_LIBS}
   vtkSlicerVolumesModuleLogic
   )
 
-include_directories( ${SlicerIGSIOCommon_INCLUDE_DIRS} )
-add_library(${PROJECT_NAME} ${SlicerIGSIOCommon_SRCS})
-target_link_libraries( ${PROJECT_NAME} ${SlicerIGSIOCommon_LIBS} )
-
-# Set loadable modules output
-set_target_properties(${PROJECT_NAME} PROPERTIES
-  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${Slicer_QTLOADABLEMODULES_BIN_DIR}"
-  LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${Slicer_QTLOADABLEMODULES_LIB_DIR}"
-  ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${Slicer_QTLOADABLEMODULES_LIB_DIR}"
-  )
-
-if(CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64" AND NOT WIN32)
-  set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-fPIC")
-endif()
-
-set_property(GLOBAL APPEND PROPERTY Slicer_TARGETS ${PROJECT_NAME})
-
-# --------------------------------------------------------------------------
-# Install library
-# --------------------------------------------------------------------------
-install(TARGETS ${PROJECT_NAME}
-  RUNTIME DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_BIN_DIR} COMPONENT RuntimeLibraries
-  LIBRARY DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT RuntimeLibraries
-  ARCHIVE DESTINATION ${Slicer_INSTALL_QTLOADABLEMODULES_LIB_DIR} COMPONENT Development
+SlicerMacroBuildModuleVTKLibrary(
+  NAME ${PROJECT_NAME}
+  EXPORT_DIRECTIVE "VTK_SLICERIGSIOCOMMON_EXPORT"
+  SRCS ${SlicerIGSIOCommon_SRCS}
+  INCLUDE_DIRECTORIES ${SlicerIGSIOCommon_INCLUDE_DIRS}
+  TARGET_LIBRARIES ${SlicerIGSIOCommon_LIBS}
   )
 
 # --------------------------------------------------------------------------

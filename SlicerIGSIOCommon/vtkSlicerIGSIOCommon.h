@@ -21,15 +21,7 @@ Care Ontario.
 #ifndef __vtkSlicerIGSIOCommon_h
 #define __vtkSlicerIGSIOCommon_h
 
-#if defined(WIN32) && !defined(vtkSlicerIGSIOCommon_STATIC)
-#if defined(vtkSlicerIGSIOCommon_EXPORTS)
-#define VTK_SLICERIGSIOCOMMON_EXPORT __declspec( dllexport )
-#else
-#define VTK_SLICERIGSIOCOMMON_EXPORT __declspec( dllimport )
-#endif
-#else
-#define VTK_SLICERIGSIOCOMMON_EXPORT
-#endif
+#include "vtkSlicerIGSIOCommonExport.h"
 
 class vtkMRMLScene;
 class vtkIGSIOTrackedFrameList;
